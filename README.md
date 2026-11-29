@@ -1,7 +1,4 @@
 ## License
 
-These codes are licensed under CC0.
+詳しいことはわからないんですが、好きにコピペしていいし、好きに改変して使い回してもらってokです！
 
-[![CC0](http://i.creativecommons.org/p/zero/1.0/88x31.png "CC0")](http://creativecommons.org/publicdomain/zero/1.0/deed.ja)
-
-いったんつくっただけ！
