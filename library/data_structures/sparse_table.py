@@ -21,13 +21,15 @@ import typing
 T = typing.TypeVar("T")
 
 
-class SparseTable:
+class SparseTable(typing.Generic[T]):
+    """スパーステーブル"""
+
     def __init__(self, lst: list[T], func: typing.Callable[[T, T], T]) -> None:
         self._func = func
 
         # テーブル作成
         # table[k][i]:= [i, i+2^k)の区間でのfuncの値
-        self._table = [lst]
+        self._table: list[list[T]] = [lst]
         max_table_depth = len(lst).bit_length()
         for depth in range(1, max_table_depth):
             new_depth_table = []
