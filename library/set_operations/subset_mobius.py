@@ -1,4 +1,4 @@
-"""高速メビウス変換
+"""部分集合に関する高速メビウス変換
 
 入力でリストbが与えられたとき、以下を満たすリストaを計算します。
 b[t] = sum(a[s] for s in subsets_of_t)
@@ -11,7 +11,7 @@ b[t] = sum(a[s] for s in subsets_of_t)
 
 
 def subset_mobius(b: list[int], n: int | None = None) -> list[int]:
-    """高速メビウス変換
+    """部分集合に関する高速メビウス変換
 
     Args:
         b (list[int]): リスト

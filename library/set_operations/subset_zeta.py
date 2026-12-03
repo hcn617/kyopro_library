@@ -1,4 +1,4 @@
-"""高速ゼータ変換
+"""部分集合に関する高速ゼータ変換
 
 入力でリストaが与えられたとき、以下のようなリストbを計算します。
 b[t] = sum(a[s] for s in subsets_of_t)
@@ -11,7 +11,7 @@ b[t] = sum(a[s] for s in subsets_of_t)
 
 
 def subset_zeta(a: list[int], n: int | None = None) -> list[int]:
-    """高速ゼータ変換
+    """部分集合に関する高速ゼータ変換
 
     Args:
         a (list[int]): リスト
