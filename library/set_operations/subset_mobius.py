@@ -35,3 +35,32 @@ def subset_mobius(b: list[int], n: int | None = None) -> list[int]:
                 res[t] -= res[t ^ bit]
 
     return res
+
+
+def subset_mobius_mod(b: list[int], n: int, mod: int) -> list[int]:
+    """部分集合に関する高速メビウス変換(modあり)
+
+    Args:
+        b (list[int]): リスト
+        n (int): リストの長さが2^nのときのn.
+        mod (int): 取り扱う剰余
+
+    Returns:
+        list[int]: メビウス変換されたリスト
+
+    Note:
+        計算量: O(n * 2^n)
+        非破壊的です。
+    """
+    res = b[:]
+    size = 1 << n
+
+    for i in range(n):
+        bit = 1 << i
+        for t in range(size):
+            if (t >> i) & 1:
+                res[t] -= res[t ^ bit]
+                if res[t] < 0:
+                    res[t] += mod
+
+    return res
