@@ -23,6 +23,8 @@ def and_convolution(a: list[int], b: list[int], n: int | None = None) -> list[in
 
     Note:
         計算量: O(n * 2^n)
+
+    submitted code url: https://judge.yosupo.jp/submission/421468
     """
     self_n = n if n is not None else len(a).bit_length() - 1
     assert len(a) == len(b) == (1 << self_n)
