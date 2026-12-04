@@ -37,3 +37,35 @@ def subset_zeta(a: list[int], n: int | None = None) -> list[int]:
                 res[t | b] += res[t]
 
     return res
+
+
+def subset_zeta_mod(a: list[int], n: int, mod: int) -> list[int]:
+    """部分集合に関する高速ゼータ変換(modあり)
+
+    Args:
+        n (int): リストの長さが2^nのときのn.
+        a (list[int]): リスト
+        mod (int): 取り扱う剰余
+
+    Returns:
+        list[int]: ゼータ変換されたリスト
+
+    Note:
+        計算量: O(n * 2^n)
+        非破壊的です。
+    """
+    res = a[:]
+    size = 1 << n
+
+    for i in range(n):
+        b = 1 << i
+        step = b << 1
+        for l in range(0, size, step):
+            r = l | b
+            for t in range(l, r):
+                tb = t | b
+                res[tb] += res[t]
+                if res[tb] >= mod:
+                    res[tb] -= mod
+
+    return res

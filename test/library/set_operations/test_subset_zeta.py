@@ -1,8 +1,8 @@
-"""subset_zeta関数のテストモジュール"""
+"""高速ゼータ変換のテストモジュール"""
 
 import pytest
 
-from library.set_operations.subset_zeta import subset_zeta
+from library.set_operations.subset_zeta import subset_zeta, subset_zeta_mod
 
 
 @pytest.mark.parametrize(
@@ -17,3 +17,37 @@ def test_subset_zeta(a: list[int], n: int, expected: list[int]) -> None:
     assert subset_zeta(a, n) == expected
     assert subset_zeta(a, None) == expected
     assert subset_zeta(a) == expected
+
+
+@pytest.mark.parametrize(
+    "a, n, mod, expected",
+    [
+        (
+            [
+                907196089,
+                231654014,
+                276656126,
+                309122742,
+                154907278,
+                721650866,
+                321911660,
+                976768611,
+            ],
+            3,
+            998244353,
+            [
+                907196089,
+                140605750,
+                185607862,
+                726384618,
+                63859014,
+                18919541,
+                662426800,
+                905134327,
+            ],
+        ),
+    ],
+)
+def test_subset_zeta_mod(a: list[int], n: int, mod: int, expected: list[int]) -> None:
+    """subset_zeta_mod関数のテスト"""
+    assert subset_zeta_mod(a, n, mod) == expected
